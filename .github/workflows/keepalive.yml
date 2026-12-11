@@ -1,0 +1,23 @@
+name: Repo wakker houden
+
+on:
+  schedule:
+    - cron: "41 5 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo uitchecken
+        uses: actions/checkout@v4
+
+      - name: Lege commit maken zodat GitHub de repo als actief ziet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Repo actief houden (automatisch)"
+          git push
